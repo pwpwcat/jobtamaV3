@@ -1,6 +1,7 @@
 <?php get_header(); ?>
 <?php $pass = get_template_directory_uri(); ?>
 <main class="top">
+    <h3>要素を追加しました</h3>
     <section class="mv">
         <h2 class="mv__text">
             <div class="top">
