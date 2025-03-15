@@ -12,7 +12,7 @@
                 <span>社会で活かそう。</span>
             </div>
             <div class="event-link">
-                <a href="#event" class="button">2025年のイベントはこちら！</a>
+                <a href="#event" class="button">2025年のイベントはこちら</a>
             </div>
         </h2>
         <div class="news">
