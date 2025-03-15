@@ -5,7 +5,7 @@
         <h2 class="mv__text">
             <div class="top">
                 <span>「たまご」の中から</span>
-                <span>なにが出る？</span>
+                <span>なにが出る？！</span>
             </div>
             <div class="bottom">
                 <span>あなたの個性を、</span>
