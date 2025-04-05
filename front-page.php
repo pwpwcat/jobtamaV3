@@ -1,5 +1,5 @@
 <?php get_header(); ?>
-<?php $pass = get_template_directory_uri(); ?>
+<?php $path = get_template_directory_uri(); ?>
 <main class="top">
     <section class="mv">
         <h2 class="mv__text">
@@ -11,9 +11,9 @@
                 <span>あなたの個性を、</span>
                 <span>社会で活かそう。</span>
             </div>
-            <!-- <div class="event-link">
+            <div class="event-link">
                 <a href="#event" class="button">2025年のイベントはこちら！</a>
-            </div> -->
+            </div>
         </h2>
         <div class="news">
             <div class="news-lists">
@@ -86,11 +86,35 @@
             <p>まずは週に1日からでも<br class="sp-display">構いません。<br>今まで知らなかった<br class="sp-display">自分に出会おう！</p>
         </div>
     </section>
-    <!-- <section class="event" id="event">
+    <section class="event" id="event">
         <div class="l-inner">
-            <h2>2025年のイベント一覧</h2>
+            <h2>今年のイベント一覧</h2>
+            <div class="container">
+                <ul class="event__items top">
+                    <li class="item">
+                        <a href="">
+                            <img src="<?php echo $path ?>/img/calendar01.png" alt="">
+                        </a>
+                    </li>
+                    <li class="item">
+                        <a href="">
+                            <img src="<?php echo $path ?>/img/calendar02.png" alt="">
+                        </a>
+                    </li>
+                    <li class="item">
+                        <a href="">
+                            <img src="<?php echo $path ?>/img/calendar03.png" alt="">
+                        </a>
+                    </li>
+                </ul>
+                <ul class="event__items bottom">
+                    <li class="event__item">
+                        <img src="<?php echo $path ?>/img/calendar04.png" alt="">
+                    </li>
+                </ul>
+            </div>
         </div>
-    </section> -->
+    </section>
     <section class="blog fadein">
         <div class="blog__inner">
             <div class="blog__heading">
@@ -144,14 +168,6 @@
             </div>
         </div>
     </section>
-    <!-- <section class="schedule">
-        <h2 class="egg">今月の予定</h2>
-        <div class="container">
-        <div class="calendar-area">
-              <div id="calendar"></div>
-          </div>
-        </div>
-    </section> -->
     <section class="access fadein" id="access">
         <div class="access__inner">
             <div class="access__heading">
@@ -194,8 +210,8 @@
     </section>
 </main>
 <div class="main-bg">
-    <img src="<?php echo $pass ?>/img/top_bg_pc.png" alt="" class="pc-display">
-    <img src="<?php echo $pass ?>/img/top_bg_sp.png" alt="" class="sp-display">
+    <img src="<?php echo $path ?>/img/top_bg_pc.png" alt="" class="pc-display">
+    <img src="<?php echo $path ?>/img/top_bg_sp.png" alt="" class="sp-display">
 </div>
 <?php get_footer();
 ?>

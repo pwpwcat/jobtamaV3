@@ -1,212 +1,212 @@
 @charset "utf-8";
-@use "setting" as s;
-@use "bp" as bp;
+@use 'setting' as s;
+@use 'bp' as bp;
 
 .header {
-  padding: 15px 0;
-  @include bp.mq(min, lg) {
-    border-bottom: 1px solid #f2f2f2;
-    padding: unset;
-    width: 100%;
-    position: fixed;
-    top: 0;
-    z-index: 99;
-    background-color: #fff;
-  }
-  &__inner {
-    padding: 0 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+    padding: 15px 0;
+    @include bp.mq(min, lg) {
+        border-bottom: 1px solid #f2f2f2;
+        padding: unset;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        z-index: 99;
+        background-color: #fff;
+    }
+    &__inner {
+        padding: 0 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
 
-  &__logo {
-    width: 200px;
-  }
+    &__logo {
+        width: 200px;
+    }
 }
 
 .nav {
-  position: relative;
+    position: relative;
 
-  &__button {
-    z-index: 53;
-    text-align: center;
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    width: 60px;
-    height: 60px;
-    border-radius: 100vmax;
-    border: 1px solid #fff;
-    background-color: s.$c-main;
-    transition: all 0.3s;
-    @include bp.mq(min, lg) {
-      display: none;
-    }
-
-    span {
-      display: block;
-      width: 50%;
-      height: 3px;
-      border-radius: 100vmax;
-      background-color: #fff;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      -webkit-transform: translate(-50%, -50%);
-      -ms-transform: translate(-50%, -50%);
-      transition: 0.3s;
-
-      &:before,
-      &:after {
-        content: "";
-        width: 100%;
-        height: 3px;
-        border-radius: 100vmax;
-        background-color: #fff;
-        position: absolute;
-        left: 0;
-        transition: 0.3s;
-      }
-
-      &::before {
-        top: -9px;
-      }
-
-      &::after {
-        top: 9px;
-      }
-    }
-  }
-
-  &__menu {
-    display: block;
-    width: 100%;
-    background: rgb(117, 190, 163);
-    background: linear-gradient(
-      127deg,
-      rgba(117, 190, 163, 1) 46%,
-      rgba(248, 255, 202, 1) 100%
-    );
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 50;
-    visibility: hidden;
-    opacity: 0;
-    transition: visibility 0s linear 0.2s, opacity 0.2s linear;
-    padding: 100px 30px 0;
-    @include bp.mq(min, lg) {
-      visibility: visible;
-      opacity: 1;
-      background: unset;
-      position: unset;
-      padding: unset;
-    }
-
-    .menu {
-      @include bp.mq(min, lg) {
-        display: flex;
-      }
-      li {
-        a {
-          display: block;
-          padding: 15px 0;
-          color: #fff;
-          font-family: s.$f-maru;
-          font-size: 2.2rem;
-
-          @include bp.mq(min, lg) {
-            color: black;
-            font-size: 1.4rem;
-            font-family: s.$f-noto;
-            font-weight: 600;
-            padding: 30px 13px;
-          }
-
-          &:hover {
-            @include bp.mq(min, lg) {
-              background-color: #75bea61c;
-            }
-          }
-        }
-      }
-    }
-
-    .sns {
-      display: flex;
-      justify-content: end;
-      margin-top: 15px;
-      @include bp.mq(min, lg) {
+    &__button {
+        z-index: 53;
+        text-align: center;
         position: fixed;
-        bottom: 20px;
-        right: 20px;
-      }
-
-      li {
-        margin-left: 10px;
+        top: 15px;
+        right: 15px;
+        width: 60px;
+        height: 60px;
+        border-radius: 100vmax;
+        border: 1px solid #fff;
+        background-color: s.$c-main;
         transition: all 0.3s;
-
-        a {
-          width: 50px;
-          display: block;
-          position: relative;
-          top: 0;
-
-          @include bp.mq(min, lg) {
-            border-radius: 50%;
-            border: 1px solid #ebebeb;
-          }
-
-          &:hover {
-            @include bp.mq(min, lg) {
-              top: -0.5rem;
-            }
-          }
+        @include bp.mq(min, lg) {
+            display: none;
         }
-      }
+
+        span {
+            display: block;
+            width: 50%;
+            height: 3px;
+            border-radius: 100vmax;
+            background-color: #fff;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            -webkit-transform: translate(-50%, -50%);
+            -ms-transform: translate(-50%, -50%);
+            transition: 0.3s;
+
+            &:before,
+            &:after {
+                content: '';
+                width: 100%;
+                height: 3px;
+                border-radius: 100vmax;
+                background-color: #fff;
+                position: absolute;
+                left: 0;
+                transition: 0.3s;
+            }
+
+            &::before {
+                top: -9px;
+            }
+
+            &::after {
+                top: 9px;
+            }
+        }
     }
-  }
 
-  .checkbox-toggle {
-    position: fixed;
-    width: 24px;
-    height: 24px;
-    -moz-transform: scale(1.4);
-    -webkit-transform: scale(1.4);
-    transform: scale(1.4);
-    opacity: 0;
-    top: 32px;
-    right: 32px;
-    z-index: 55;
-  }
+    &__menu {
+        display: block;
+        width: 100%;
+        background: rgb(117, 190, 163);
+        background: linear-gradient(
+            127deg,
+            rgba(117, 190, 163, 1) 46%,
+            rgba(248, 255, 202, 1) 100%
+        );
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 50;
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0s linear 0.2s, opacity 0.2s linear;
+        padding: 75px 30px 0;
+        @include bp.mq(min, lg) {
+            visibility: visible;
+            opacity: 1;
+            background: unset;
+            position: unset;
+            padding: unset;
+        }
 
-  ////////////////////////////チェック時
-  ///////////////////////////////////
-  .checkbox-toggle:checked ~ .nav__button + .nav__menu {
-    visibility: visible;
-    opacity: 1;
-    transition-delay: 0s;
-  }
+        .menu {
+            @include bp.mq(min, lg) {
+                display: flex;
+            }
+            li {
+                a {
+                    display: block;
+                    padding: 15px 0;
+                    color: #fff;
+                    font-family: s.$f-maru;
+                    font-size: 2.2rem;
 
-  .checkbox-toggle:checked ~ .nav__button {
-    background-color: #fff;
-    span {
-      &:before {
-        transform: rotate(45deg);
-        background-color: s.$c-main;
-        top: 1px;
-      }
-      &::after {
-        transform: rotate(-45deg);
-        background-color: s.$c-main;
-        top: 0px;
-      }
+                    @include bp.mq(min, lg) {
+                        color: black;
+                        font-size: 1.4rem;
+                        font-family: s.$f-noto;
+                        font-weight: 600;
+                        padding: 30px 13px;
+                    }
+
+                    &:hover {
+                        @include bp.mq(min, lg) {
+                            background-color: #75bea61c;
+                        }
+                    }
+                }
+            }
+        }
+
+        .sns {
+            display: flex;
+            justify-content: end;
+            margin-top: 15px;
+            @include bp.mq(min, lg) {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            li {
+                margin-left: 10px;
+                transition: all 0.3s;
+
+                a {
+                    width: 50px;
+                    display: block;
+                    position: relative;
+                    top: 0;
+
+                    @include bp.mq(min, lg) {
+                        border-radius: 50%;
+                        border: 1px solid #ebebeb;
+                    }
+
+                    &:hover {
+                        @include bp.mq(min, lg) {
+                            top: -0.5rem;
+                        }
+                    }
+                }
+            }
+        }
     }
-  }
-  ///////////////////////////////////
-  ///////////////////////////////////
+
+    .checkbox-toggle {
+        position: fixed;
+        width: 24px;
+        height: 24px;
+        -moz-transform: scale(1.4);
+        -webkit-transform: scale(1.4);
+        transform: scale(1.4);
+        opacity: 0;
+        top: 32px;
+        right: 32px;
+        z-index: 55;
+    }
+
+    ////////////////////////////チェック時
+    ///////////////////////////////////
+    .checkbox-toggle:checked ~ .nav__button + .nav__menu {
+        visibility: visible;
+        opacity: 1;
+        transition-delay: 0s;
+    }
+
+    .checkbox-toggle:checked ~ .nav__button {
+        background-color: #fff;
+        span {
+            &:before {
+                transform: rotate(45deg);
+                background-color: s.$c-main;
+                top: 1px;
+            }
+            &::after {
+                transform: rotate(-45deg);
+                background-color: s.$c-main;
+                top: 0px;
+            }
+        }
+    }
+    ///////////////////////////////////
+    ///////////////////////////////////
 }

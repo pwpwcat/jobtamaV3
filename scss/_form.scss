@@ -1,115 +1,120 @@
 @charset "utf-8";
-@use "setting" as s;
-@use "bp" as bp;
+@use 'setting' as s;
+@use 'bp' as bp;
 
 .form {
-  .l-inner {
-    @include bp.mq(min, md) {
-      padding: 0 40px;
-      max-width: 1000px;
-      margin: 0 auto;
+    .l-inner {
+        @include bp.mq(min, md) {
+            padding: 0 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
     }
-  }
-  &__heading {
-    text-align: center;
-    margin-bottom: 2rem;
-    p {
-      font-size: 1.8rem;
-    }
-    a {
-      color: s.$c-accent01;
-      font-size: 2rem;
-      font-weight: 600;
-      text-decoration: underline;
-    }
-  }
-
-  &__contents {
-    li {
-      border-bottom: 1px solid #eaeaea;
-      padding: 20px 0;
-
-      &:last-child {
-        border: unset;
-      }
-    }
-    label,
-    input {
-      font-size: 1.6rem;
+    &__heading {
+        text-align: center;
+        margin-bottom: 2rem;
+        p {
+            font-size: 1.8rem;
+        }
+        a {
+            color: s.$c-accent01;
+            font-size: 2rem;
+            font-weight: 600;
+            text-decoration: underline;
+        }
     }
 
-    label {
-      font-weight: 600;
-      margin-bottom: 10px;
-      display: block;
+    &__contents {
+        li {
+            border-bottom: 1px solid #eaeaea;
+            padding: 20px 0;
+
+            &:last-child {
+                border: unset;
+            }
+        }
+        label,
+        input {
+            font-size: 1.6rem;
+        }
+
+        input,
+        textarea {
+            background-color: #fff;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .icon {
+            color: s.$c-accent02;
+            display: inline-block;
+        }
+
+        input[type='text'],
+        input[type='email'] {
+            border: 1px solid #dbdbdb;
+            -moz-box-sizing: border-box;
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0 15px;
+            height: 38px;
+            line-height: 38px;
+            border-radius: 3px;
+        }
+
+        textarea {
+            border: 1px solid #dbdbdb;
+            width: 100%;
+            padding: 10px 15px 10px;
+            height: 160px;
+            border-radius: 3px;
+            text-align: left;
+        }
+
+        .policy {
+            text-align: center;
+            a {
+                color: s.$c-accent01;
+                font-weight: 600;
+                display: block;
+                text-decoration: underline;
+                margin-bottom: 0.5rem;
+            }
+
+            .mwform-checkbox-field-text {
+                font-size: 1.6rem;
+            }
+        }
     }
-    .icon {
-      color: s.$c-accent02;
-      display: inline-block;
+
+    &__sub {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 0 3rem;
+
+        .button {
+            margin: 0 10px;
+        }
+
+        .back {
+            background-color: #ababab;
+            border: 2px solid #ababab;
+
+            &:hover {
+                background-color: #fff;
+                color: #ababab;
+            }
+        }
     }
 
-    input[type="text"],
-    input[type="email"] {
-      border: 1px solid #dbdbdb;
-      -moz-box-sizing: border-box;
-      -webkit-box-sizing: border-box;
-      box-sizing: border-box;
-      width: 100%;
-      padding: 0 15px;
-      height: 38px;
-      line-height: 38px;
-      border-radius: 3px;
+    &.confirm {
+        .policy a {
+            display: none;
+        }
     }
-
-    textarea {
-      border: 1px solid #dbdbdb;
-      width: 100%;
-      padding: 10px 15px 10px;
-      height: 160px;
-      border-radius: 3px;
-      text-align: left;
-    }
-
-    .policy {
-      text-align: center;
-      a {
-        color: s.$c-accent01;
-        font-weight: 600;
-        display: block;
-        text-decoration: underline;
-        margin-bottom: 0.5rem;
-      }
-
-      .mwform-checkbox-field-text {
-        font-size: 1.6rem;
-      }
-    }
-  }
-
-  &__sub {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 0 3rem;
-
-    .button {
-      margin: 0 10px;
-    }
-
-    .back {
-      background-color: #ababab;
-      border: 2px solid #ababab;
-
-      &:hover {
-        background-color: #fff;
-        color: #ababab;
-      }
-    }
-  }
-
-  &.confirm {
-    .policy a {
-      display: none;
-    }
-  }
 }

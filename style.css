@@ -802,6 +802,9 @@ main {
     text-align: left;
   }
 }
+.top .event__items.top .item:first-child {
+  width: 400px;
+}
 .top .access {
   margin: 10rem 0 0;
   position: relative;
@@ -1196,6 +1199,7 @@ main {
   left: 0;
   z-index: -1;
 }
+
 @media screen and (min-width: 768px) {
   .page-fix-bg {
     top: 0;
@@ -1208,6 +1212,7 @@ main {
   object-position: left;
   opacity: 0.3;
 }
+
 @media screen and (min-width: 768px) {
   .page-fix-bg img {
     height: 120%;
@@ -1216,7 +1221,6 @@ main {
     opacity: 0.5;
   }
 }
-
 .page-about {
   padding-bottom: 60px;
 }
