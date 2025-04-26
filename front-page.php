@@ -11,9 +11,9 @@
                 <span>あなたの個性を、</span>
                 <span>社会で活かそう。</span>
             </div>
-            <div class="event-link">
+            <!-- <div class="event-link">
                 <a href="#event" class="button">2025年のイベントはこちら！</a>
-            </div>
+            </div> -->
         </h2>
         <div class="news">
             <div class="news-lists">
@@ -86,31 +86,58 @@
             <p>まずは週に1日からでも<br class="sp-display">構いません。<br>今まで知らなかった<br class="sp-display">自分に出会おう！</p>
         </div>
     </section>
-    <section class="event" id="event">
+    <section class="event fadein" id="event">
         <div class="l-inner">
-            <h2>今年のイベント一覧</h2>
+            <!-- <h2>今年のイベント一覧</h2> -->
             <div class="container">
-                <ul class="event__items top">
-                    <li class="item">
-                        <a href="">
-                            <img src="<?php echo $path ?>/img/calendar01.png" alt="">
-                        </a>
-                    </li>
-                    <li class="item">
-                        <a href="">
-                            <img src="<?php echo $path ?>/img/calendar02.png" alt="">
-                        </a>
-                    </li>
-                    <li class="item">
-                        <a href="">
-                            <img src="<?php echo $path ?>/img/calendar03.png" alt="">
-                        </a>
-                    </li>
-                </ul>
-                <ul class="event__items bottom">
-                    <li class="event__item">
-                        <img src="<?php echo $path ?>/img/calendar04.png" alt="">
-                    </li>
+                <ul class="event__items">
+                    <?php
+                    $event_infos = SCF::get('イベント情報', 2495);
+                    if (is_array($event_infos) && !empty($event_infos)) :
+                        foreach ($event_infos as $event) :
+                            $month = esc_html($event['month']);
+                            $funny = $event['funny'];
+                            $event_field = $event['event'];
+                            $work = $event['work'];
+                            $image_id = $event['image'];
+                            $image_url = wp_get_attachment_image_url($image_id, 'large');
+                            $color = esc_attr($event['color']);
+                    ?>
+                            <li class="event__item" style="background-color: <?php echo $color; ?>">
+                                <div class="event__image">
+                                    <?php if ($image_url): ?>
+                                        <img src="<?php echo esc_url($image_url); ?>" alt="">
+                                    <?php endif; ?>
+                                </div>
+                                <div class="event__detail">
+                                    <div class="month" style="background-color: <?php echo $color; ?>">
+                                        <?php echo $month; ?>
+                                        <span>月</span>
+                                    </div>
+                                    <?php if (!empty($funny)) : ?>
+                                        <div class="field field--funny">
+                                            <p class="label">お楽しみ</p>
+                                            <div class="content"><?php echo apply_filters('the_content', $funny); ?></div>
+                                        </div>
+                                    <?php endif; ?>
+                                    <?php if (!empty($event_field)) : ?>
+                                        <div class="field field--event">
+                                            <p class="label">イベント</p>
+                                            <div class="content"><?php echo apply_filters('the_content', $event_field); ?></div>
+                                        </div>
+                                    <?php endif; ?>
+                                    <?php if (!empty($work)) : ?>
+                                        <div class="field field--work">
+                                            <p class="label">作業</p>
+                                            <div class="content"><?php echo apply_filters('the_content', $work); ?></div>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            </li>
+                    <?php
+                        endforeach;
+                    endif;
+                    ?>
                 </ul>
             </div>
         </div>
