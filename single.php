@@ -41,7 +41,9 @@
 
 				</article>
 				<div class="single__button">
-					<a href="/contact/" class="button">お問い合わせフォームはこちら</a>
+					<a href="/contact/" class="button">お問い合わせフォームはこちら<span class="material-symbols-outlined">
+							chevron_right
+						</span></a>
 				</div>
 			<?php endif; ?>
 			<ul class="single__page-link">
