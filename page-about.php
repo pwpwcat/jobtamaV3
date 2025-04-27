@@ -1,8 +1,5 @@
 <?php get_header(); ?>
 <?php $pass = get_template_directory_uri(); ?>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8RP822" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <main class="page-about">
     <div class="page-about__mv">

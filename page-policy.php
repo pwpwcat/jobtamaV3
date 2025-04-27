@@ -1,10 +1,6 @@
 <?php get_header(); ?>
 
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8RP822" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
 <main class="policy">
     <div class="l-inner">
         <div class="page-heading">
