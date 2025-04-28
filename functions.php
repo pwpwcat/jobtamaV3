@@ -191,3 +191,62 @@ function enqueue_google_maps_script()
     wp_enqueue_script('google-maps-api', 'https://maps.googleapis.com/maps/api/js?key=' . GOOGLE_API_KEY . '&callback=initMap', [], null, true);
 }
 add_action('wp_enqueue_scripts', 'enqueue_google_maps_script');
+
+
+/**********************
+ shopifyAPI（商品一覧に価格とタイトルを表示させるため）
+ *********************/
+
+function get_shopify_product_data($product_id)
+{
+    $store_domain = '9wmnis-0q.myshopify.com'; // ← あなたのストアドメイン
+    $access_token = 'bfec97a431f300fb50024485fc146d60'; // ← あなたのStorefront APIアクセストークン
+
+    $query = <<<GQL
+{
+  product(id: "gid://shopify/Product/$product_id") {
+    title
+    featuredImage {
+      url
+    }
+    variants(first: 1) {
+      edges {
+        node {
+          price {
+            amount
+          }
+        }
+      }
+    }
+  }
+}
+GQL;
+
+    $response = wp_remote_post("https://$store_domain/api/2023-04/graphql.json", array(
+        'headers' => array(
+            'Content-Type' => 'application/json',
+            'X-Shopify-Storefront-Access-Token' => $access_token,
+        ),
+        'body' => json_encode(array('query' => $query)),
+    ));
+
+    if (is_wp_error($response)) {
+        return null;
+    }
+
+    $body = json_decode(wp_remote_retrieve_body($response), true);
+
+    if (isset($body['data']['product'])) {
+        $product = $body['data']['product'];
+        return array(
+            'title' => $product['title'],
+            'image' => $product['featuredImage']['url'] ?? '',
+            'price' => $product['variants']['edges'][0]['node']['price']['amount'] ?? null,
+        );
+    }
+
+    // ★ キャッシュ保存（3600秒＝1時間）
+    set_transient($cache_key, $result, 3600);
+
+    return null;
+}

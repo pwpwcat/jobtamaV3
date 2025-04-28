@@ -1186,6 +1186,21 @@ main {
 }
 
 @media screen and (min-width: 768px) {
+  .single-product .l-inner {
+    max-width: 1200px;
+  }
+}
+.single-product .product-detail {
+  display: flex;
+}
+.single-product .product-description {
+  width: 50%;
+}
+.single-product .buy-button {
+  width: 50%;
+}
+
+@media screen and (min-width: 768px) {
   .form .l-inner {
     padding: 0 40px;
     max-width: 1000px;
@@ -1427,6 +1442,64 @@ main {
 .company__button {
   text-align: center;
   margin: 5rem 0;
+}
+
+.page-shop .product-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+}
+@media screen and (min-width: 768px) {
+  .page-shop .product-list {
+    justify-content: flex-start;
+  }
+}
+.page-shop .product-item {
+  width: 47%;
+  box-sizing: border-box;
+  position: relative;
+  margin-bottom: 1.6rem;
+}
+@media screen and (min-width: 768px) {
+  .page-shop .product-item {
+    width: calc(25% - 15px);
+  }
+}
+.page-shop .product-item a {
+  display: block;
+}
+.page-shop .product-item a:hover .image {
+  border: 1px solid #75bea4;
+}
+.page-shop .product-item a:hover .image img {
+  transform: scale(1.05);
+}
+.page-shop .product-item .image {
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.6s;
+  border: 1px solid white;
+}
+.page-shop .product-item .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: all 0.6s;
+}
+.page-shop .product-item h3 {
+  font-weight: 600;
+  font-size: 1.6rem;
+  margin: 8px 0;
+}
+.page-shop .product-item .price {
+  font-weight: 600;
+}
+.page-shop .product-item .price span {
+  font-size: 1.2rem;
 }
 
 /*# sourceMappingURL=style.css.map */

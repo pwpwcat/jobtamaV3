@@ -77,3 +77,20 @@
         }
     }
 }
+
+.single-product {
+    .l-inner {
+        @include bp.mq(min, md) {
+            max-width: 1200px;
+        }
+    }
+    .product-detail {
+        display: flex;
+    }
+    .product-description {
+        width: 50%;
+    }
+    .buy-button {
+        width: 50%;
+    }
+}
