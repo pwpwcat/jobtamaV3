@@ -47,11 +47,15 @@
         <link href='<?php echo $pass ?>/fullcalendar/core/main.css' rel='stylesheet' />
         <link href='<?php echo $pass ?>/fullcalendar/daygrid/main.css' rel='stylesheet' />
         <link href='<?php echo $pass ?>/fullcalendar/list/main.css' rel='stylesheet' />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
         <script src='<?php echo $pass ?>/fullcalendar/core/main.js'></script>
         <script src='<?php echo $pass ?>/fullcalendar/interaction/main.js'></script>
         <script src='<?php echo $pass ?>/fullcalendar/daygrid/main.js'></script>
         <script src='<?php echo $pass ?>/fullcalendar/list/main.js'></script>
         <script src='<?php echo $pass ?>/fullcalendar/google-calendar/main.js'></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
         <?php
         function enqueue_scripts()

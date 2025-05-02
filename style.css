@@ -812,57 +812,60 @@ main {
 }
 .top .event__item {
   border-radius: 10px;
-  width: calc(50% - 8px);
+  width: 100%;
   padding: 0;
+  margin-bottom: 40px;
   position: relative;
-  margin-bottom: 50px;
 }
-@media screen and (min-width: 576px) {
-  .top .event__item {
-    display: flex;
-    align-items: center;
-    width: calc(50% - 8px);
-  }
+.top .event__item.current {
+  border: 2px solid #75bea4;
+  border-radius: 12px 12px 10px 10px;
 }
-@media screen and (min-width: 768px) {
-  .top .event__item {
-    display: flex;
-    align-items: center;
-    width: calc(33.3333333333% - 8px);
-  }
+.top .event__item.current::before {
+  content: "＼ 今月はこちら♪ ／";
+  text-align: center;
+  font-weight: 600;
+  display: block;
+  width: 100%;
+  position: absolute;
+  top: -30px;
+  left: 0;
+  color: #75bea4;
 }
 .top .event__image {
   width: 100%;
-  height: 150px;
+  height: 280px;
   overflow: hidden;
-  margin-right: 8px;
   border-radius: 10px 10px 0 0;
-}
-@media screen and (min-width: 576px) {
-  .top .event__image {
-    width: 40%;
-    height: 100%;
-    border-radius: 10px 0 0 10px;
-  }
+  background: white;
+  position: relative;
+  border: 1px solid #f2f2f2;
+  border-bottom: 0;
 }
 .top .event__image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  position: relative;
+  z-index: 1;
 }
 .top .event__detail {
-  padding: 12px 8px;
+  padding: 24px;
+  height: 187px;
+  position: relative;
 }
 .top .event__detail .month {
   position: absolute;
-  left: 0;
-  top: -20px;
+  right: 0;
+  top: -30px;
   font-size: 34px;
   font-weight: bold;
-  letter-spacing: -3px;
+  letter-spacing: 0px;
   border-radius: 100%;
   padding: 8px 13px 10px;
   color: #fff;
+  z-index: 2;
 }
 .top .event__detail .month span {
   font-size: 20px;
@@ -880,11 +883,16 @@ main {
   font-weight: bold;
   margin-top: 8px;
 }
+.top .event__detail .field .content {
+  color: white;
+  font-size: 15px;
+}
 .top .event__detail .field .content a {
-  display: block;
+  display: inline-block;
+  text-decoration: underline;
 }
 .top .event__detail .field .content a::after {
-  content: "link";
+  content: "open_in_new";
   font-family: "Material Symbols Outlined";
   font-size: 15px;
   font-weight: normal;
@@ -895,6 +903,28 @@ main {
 }
 .top .event__detail .field--funny .label {
   margin-top: 0;
+}
+.top .event .swiper {
+  overflow: visible;
+}
+.top .event .swiper-button-next,
+.top .event .swiper-button-prev {
+  color: #75bea4;
+  width: 38px;
+  height: 38px;
+  background: white;
+  border-radius: 100%;
+  border: 1px solid #75bea4;
+}
+.top .event .swiper-button-next::after,
+.top .event .swiper-button-prev::after {
+  font-size: 16px;
+}
+.top .event .swiper-pagination-bullet {
+  background: #9b9b9b;
+}
+.top .event .swiper-pagination-bullet-active {
+  background: #75bea4;
 }
 .top .access {
   margin: 10rem 0 0;

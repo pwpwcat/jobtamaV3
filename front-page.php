@@ -87,32 +87,35 @@
         </div>
     </section>
     <section class="event fadein" id="event">
-        <div class="l-inner">
-            <!-- <h2>今年のイベント一覧</h2> -->
-            <div class="container">
-                <ul class="event__items">
-                    <?php
-                    $event_infos = SCF::get('イベント情報', 2495);
-                    if (is_array($event_infos) && !empty($event_infos)) :
-                        foreach ($event_infos as $event) :
-                            $month = esc_html($event['month']);
-                            $funny = $event['funny'];
-                            $event_field = $event['event'];
-                            $work = $event['work'];
-                            $image_id = $event['image'];
-                            $image_url = wp_get_attachment_image_url($image_id, 'large');
-                            $color = esc_attr($event['color']);
-                    ?>
-                            <li class="event__item" style="background-color: <?php echo $color; ?>">
-                                <div class="event__image">
-                                    <?php if ($image_url): ?>
+        <div class="swiper event-swiper">
+            <div class="swiper-wrapper">
+                <?php
+                // $event_infos = SCF::get('イベント情報', 2495);
+                $event_infos = SCF::get('イベント情報', 2983);
+                if (is_array($event_infos) && !empty($event_infos)) :
+                    foreach ($event_infos as $event) :
+                        $month = esc_html($event['month']);
+                        $funny = $event['funny'];
+                        $event_field = $event['event'];
+                        $work = $event['work'];
+                        $image_id = $event['image'];
+                        $image_url = wp_get_attachment_image_url($image_id, 'full');
+                        $color = esc_attr($event['color']);
+                ?>
+                        <div class="swiper-slide" data-month="<?php echo $month; ?>">
+                            <div class="event__item<?php echo ($month == date('n')) ? ' current' : ''; ?>" style="background-color: <?php echo $color; ?>">
+                                <?php if ($image_url): ?>
+                                    <div class="event__image">
                                         <img src="<?php echo esc_url($image_url); ?>" alt="">
-                                    <?php endif; ?>
-                                </div>
+                                    </div>
+                                <?php else: ?>
+                                    <div class="event__image" style="background-color:#75bea4;">
+                                        <img src="<?php echo get_template_directory_uri(); ?>/img/no-image.gif" alt="画像なし">
+                                    </div>
+                                <?php endif; ?>
                                 <div class="event__detail">
                                     <div class="month" style="background-color: <?php echo $color; ?>">
-                                        <?php echo $month; ?>
-                                        <span>月</span>
+                                        <?php echo $month; ?><span>月</span>
                                     </div>
                                     <?php if (!empty($funny)) : ?>
                                         <div class="field field--funny">
@@ -133,15 +136,21 @@
                                         </div>
                                     <?php endif; ?>
                                 </div>
-                            </li>
-                    <?php
-                        endforeach;
-                    endif;
-                    ?>
-                </ul>
+                            </div>
+                        </div>
+                <?php
+                    endforeach;
+                endif;
+                ?>
             </div>
+            <!-- ナビゲーション -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+            <!-- ページネーション（任意） -->
+            <div class="swiper-pagination"></div>
         </div>
     </section>
+
     <section class="blog fadein">
         <div class="blog__inner">
             <div class="blog__heading">
@@ -240,5 +249,53 @@
     <img src="<?php echo $path ?>/img/top_bg_pc.png" alt="" class="pc-display">
     <img src="<?php echo $path ?>/img/top_bg_sp.png" alt="" class="sp-display">
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const todayMonth = new Date().getMonth() + 1;
+        const slides = document.querySelectorAll('.swiper-slide');
+        let initialSlideIndex = 0;
+
+        slides.forEach((slide, index) => {
+            if (slide.dataset.month == todayMonth) {
+                initialSlideIndex = index;
+            }
+        });
+
+        const swiper = new Swiper('.event-swiper', {
+            loop: true,
+            centeredSlides: true,
+            spaceBetween: 20,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev'
+            },
+            breakpoints: {
+                0: {
+                    slidesPerView: 1.2,
+                    spaceBetween: 20
+                },
+                768: {
+                    slidesPerView: 1.2,
+                    spaceBetween: 30
+                },
+                1024: {
+                    slidesPerView: 3.5,
+                }
+            },
+            on: {
+                init: function(swiperInstance) {
+                    swiperInstance.slideToLoop(initialSlideIndex, 0);
+                }
+            }
+        });
+    });
+</script>
+
+
+
 <?php get_footer();
 ?>
